@@ -9,5 +9,11 @@ public interface PostRepository extends JpaRepository<Post, Long> {
 
     Optional<Post> findBySlug(String slug);
 
+    boolean existsBySlug(String slug);
+
+    // all posts of one author (drafts and published), newest edited first
+    List<Post> findByAuthorIdOrderByUpdatedAtDesc(Long authorId);
+
+    // only posts with the given status, for the public blog
     List<Post> findByStatusOrderByCreatedAtDesc(String status);
 }
