@@ -9,7 +9,7 @@ for visitors. Built for the Upskill Campus / UCT full stack internship.
 - MySQL with Spring Data JPA
 - BCrypt password hashing and JWT login tokens
 - jsoup to clean the html of blog posts and text blocks
-- React front end with drag and drop (coming in later steps)
+- React 18 + Vite front end, drag and drop with dnd-kit
 
 ## Run it
 1. Install Java 17, Maven and MySQL.
@@ -17,6 +17,12 @@ for visitors. Built for the Upskill Campus / UCT full stack internship.
    and put your MySQL password and a long random `jwt.secret`.
 3. Run `mvn spring-boot:run`
 4. Open http://localhost:8080/api/status - you should see `"running": true`.
+
+### Front end (page designer)
+1. Install Node.js 18 or newer.
+2. In a second terminal: `cd frontend`, then `npm install`, then `npm run dev`
+3. Open http://localhost:5173 - this is the public site.
+4. Open http://localhost:5173/admin - this is the owner dashboard (log in or create an account).
 
 ## API
 | Method | Url | What it does | Login needed |
@@ -42,6 +48,17 @@ for visitors. Built for the Upskill Campus / UCT full stack internship.
 | GET | /api/pages | published pages (for the site menu) | no |
 | GET | /api/pages/{slug} | one published page with its blocks | no |
 
+## Site addresses (front end)
+| Address | What it shows |
+|---------|---------------|
+| / | the page called `home`, or the blog if there is no home page |
+| /blog | all published posts |
+| /blog/{slug} | one post |
+| /{slug} | any published page, for example /about |
+| /admin | owner dashboard: pages, posts, page designer, post editor |
+
+The names `admin`, `blog` and `api` can not be used as page names.
+
 ## Page blocks
 A page is a list of blocks. The order of the list is the order on the page.
 
@@ -60,6 +77,6 @@ A page is a list of blocks. The order of the list is the order on the page.
 - [x] Step 1: project setup and database design
 - [x] Step 2: login and owner account
 - [x] Step 3: blog posts (create, edit, publish)
-- [ ] Step 4: drag and drop page designer (API done, React designer next)
-- [ ] Step 5: public blog for visitors
+- [x] Step 4: drag and drop page designer (API and React designer)
+- [x] Step 5: public blog for visitors and the post editor
 - [ ] Step 6: polish, deployment, demo

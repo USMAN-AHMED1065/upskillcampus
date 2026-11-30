@@ -25,6 +25,9 @@ import java.util.List;
 @Service
 public class PageService {
 
+    // these names are used by the site itself, so a page can not take them
+    private static final List<String> RESERVED_SLUGS = List.of("admin", "blog", "api");
+
     private final PageRepository pageRepository;
     private final UserRepository userRepository;
 
@@ -170,7 +173,7 @@ public class PageService {
         String slug = baseSlug;
         int number = 2;
 
-        while (pageRepository.existsBySlug(slug)) {
+        while (RESERVED_SLUGS.contains(slug) || pageRepository.existsBySlug(slug)) {
             slug = baseSlug + "-" + number;
             number++;
         }
