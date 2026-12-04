@@ -24,6 +24,34 @@ for visitors. Built for the Upskill Campus / UCT full stack internship.
 3. Open http://localhost:5173 - this is the public site.
 4. Open http://localhost:5173/admin - this is the owner dashboard (log in or create an account).
 
+The first account that is created becomes the owner. After that, registration is closed.
+
+## Deploy to a live site
+The back end and the front end are deployed separately.
+
+**Back end (Spring Boot).** The `Dockerfile` in this repo builds and runs it, so any host that
+runs Docker containers can run it. Set these environment variables on the host:
+
+| Variable | What to put |
+|----------|-------------|
+| `DB_URL` | JDBC address of the database, for example `jdbc:postgresql://host:5432/dbname` or `jdbc:mysql://host:3306/dbname` |
+| `DB_USER` | database user |
+| `DB_PASSWORD` | database password |
+| `JWT_SECRET` | a long random text (at least 32 characters), keep it secret |
+| `CORS_ALLOWED_ORIGINS` | the address of the deployed front end, for example `https://my-blog.vercel.app` |
+
+The `prod` settings are loaded automatically inside Docker (`application-prod.properties`).
+
+**Front end (React).** Build with `npm run build` (output goes to `frontend/dist`) on any static host
+(Vercel, Netlify, ...). Set the root folder to `frontend` and give these settings at build time:
+
+| Variable | What to put |
+|----------|-------------|
+| `VITE_API_URL` | address of the deployed back end, with no slash at the end |
+| `VITE_SITE_NAME` | the name shown in the site header |
+
+`vercel.json` and `public/_redirects` make links like `/blog/my-post` work after a refresh.
+
 ## API
 | Method | Url | What it does | Login needed |
 |--------|-----|--------------|--------------|
@@ -79,4 +107,5 @@ A page is a list of blocks. The order of the list is the order on the page.
 - [x] Step 3: blog posts (create, edit, publish)
 - [x] Step 4: drag and drop page designer (API and React designer)
 - [x] Step 5: public blog for visitors and the post editor
-- [ ] Step 6: polish, deployment, demo
+- [x] Step 6a: registration locked to the first owner, deployment files (Docker, live settings)
+- [ ] Step 6b: live deployment, screenshots, final report

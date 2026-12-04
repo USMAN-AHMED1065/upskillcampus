@@ -46,6 +46,11 @@ export function login(username, password) {
   });
 }
 
+// true only while the site has no owner account yet
+export function isRegistrationOpen() {
+  return request('/api/auth/registration-open');
+}
+
 export function register(username, email, password) {
   return request('/api/auth/register', {
     method: 'POST',

@@ -40,6 +40,13 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!-- PostgreSQL driver, so the app can also run on hosts that give a PostgreSQL database -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
         <!-- BCrypt for hashing passwords -->
         <dependency>
             <groupId>org.springframework.security</groupId>

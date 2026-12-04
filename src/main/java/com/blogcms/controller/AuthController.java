@@ -10,8 +10,6 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.validation.FieldError;
-import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
@@ -34,14 +32,21 @@ public class AuthController {
         this.jwtUtil = jwtUtil;
     }
 
+    // the login screen asks this to know if it should show the "create account" option
+    @GetMapping("/auth/registration-open")
+    public Map<String, Boolean> registrationOpen() {
+        Map<String, Boolean> result = new HashMap<>();
+        result.put("open", userRepository.count() == 0);
+        return result;
+    }
+
+    // this is a one owner site, so only the very first account can be created.
+    // After that registration is closed, otherwise anyone could make an owner account.
     @PostMapping("/auth/register")
     public ResponseEntity<?> register(@Valid @RequestBody RegisterRequest request) {
 
-        if (userRepository.findByUsername(request.getUsername()).isPresent()) {
-            return error(HttpStatus.CONFLICT, "Username is already taken");
-        }
-        if (userRepository.existsByEmail(request.getEmail())) {
-            return error(HttpStatus.CONFLICT, "Email is already registered");
+        if (userRepository.count() > 0) {
+            return error(HttpStatus.FORBIDDEN, "Registration is closed. This site already has an owner.");
         }
 
         User user = new User();
@@ -86,13 +91,6 @@ public class AuthController {
         result.put("username", user.getUsername());
         result.put("email", user.getEmail());
         return ResponseEntity.ok(result);
-    }
-
-    // turns validation errors (like short password) into a readable message
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<?> handleValidation(MethodArgumentNotValidException ex) {
-        FieldError firstError = ex.getBindingResult().getFieldErrors().get(0);
-        return error(HttpStatus.BAD_REQUEST, firstError.getDefaultMessage());
     }
 
     private Map<String, Object> loginResponse(User user, String token) {
